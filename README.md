@@ -18,7 +18,8 @@ you run as; it needs ~1 GB).
 |---|---|---|
 | `PORT` | 44400 | game port (UDP) |
 | `HTTP_PORT` | 44444 | built-in HTTP server for map/content downloads (TCP) |
-| `UPDATE` | 1 | run `app_update ... validate` on every start (0 = only install if missing) |
+| `UPDATE` | 1 | run `app_update` on every start (0 = only install if missing) |
+| `VALIDATE` | 0 | 1 = add `validate` (re-checks all files; **reverts your edits** to shipped configs like `basewf/configs/server/gametypes/*.cfg`) |
 | `CFG` | server.cfg | config executed at start, relative to `basewf/` |
 | `EXTRA_ARGS` | | more `+set` / `+exec` arguments |
 

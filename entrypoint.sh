@@ -4,8 +4,10 @@ set -eu
 mkdir -p /data/home /data/server /data/steamcmd
 # steamcmd updates itself in place, so run it from the writable volume.
 [ -x /data/steamcmd/steamcmd.sh ] || cp -a /opt/steamcmd/. /data/steamcmd/
+# VALIDATE=1 re-checks every file (and reverts edits to shipped configs such as basewf/configs/server/gametypes/*.cfg).
+V=""; [ "$VALIDATE" = "1" ] && V=validate
 if [ "$UPDATE" = "1" ] || [ ! -x /data/server/wf_server.x86_64 ]; then
-  /data/steamcmd/steamcmd.sh +force_install_dir /data/server +login anonymous +app_update 1136510 validate +quit || \
+  /data/steamcmd/steamcmd.sh +force_install_dir /data/server +login anonymous +app_update 1136510 $V +quit || \
     { [ -x /data/server/wf_server.x86_64 ] && echo "steamcmd update failed; starting the installed version"; } || exit 1
 fi
 cd /data/server

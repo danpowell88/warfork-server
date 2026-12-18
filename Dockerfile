@@ -14,6 +14,7 @@ RUN chmod 755 /opt/entrypoint.sh
 ENV PORT=44400 \
     HTTP_PORT=44444 \
     UPDATE=1 \
+    VALIDATE=0 \
     CFG=server.cfg \
     EXTRA_ARGS="" \
     HOME=/data/home
